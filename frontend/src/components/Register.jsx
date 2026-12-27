@@ -1,7 +1,7 @@
 
 import { useState } from "react";
 import { registerUser } from "../services/api";
-import { UserPlus, Mail, Lock, MapPin, ArrowRight } from "lucide-react";
+import { Mail, Lock, MapPin, ArrowRight } from "lucide-react";
 
 function Register({ onAuthenticated, onSwitchToLogin }) {
   const [form, setForm] = useState({
@@ -37,7 +37,10 @@ function Register({ onAuthenticated, onSwitchToLogin }) {
 
       onAuthenticated(data.token);
     } catch (err) {
-      setError(err.response?.data?.detail || "Registration failed. Please try again.");
+      setError(
+        err.response?.data?.detail ||
+        "Registration failed. Please try again."
+      );
     } finally {
       setLoading(false);
     }
@@ -121,10 +124,12 @@ function Register({ onAuthenticated, onSwitchToLogin }) {
         {!loading && <ArrowRight size={18} />}
       </button>
 
-      <p className="auth-switch">
-        Already have an account?{" "}
-        <button type="button" onClick={onSwitchToLogin}>Sign in</button>
-      </p>
+      <div className="auth-switch">
+        <span>Already have an account?</span>
+        <button type="button" onClick={onSwitchToLogin}>
+          Sign in
+        </button>
+      </div>
     </form>
   );
 }
