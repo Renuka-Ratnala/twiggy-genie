@@ -2,15 +2,18 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.config.settings import settings
 from app.database.base import Base
 from app.database.connection import engine
 from app import models
+
 from app.routers.restaurants import router as restaurant_router
 from app.routers.evaluation import router as evaluation_router
 from app.routers.auth import router as auth_router
 from app.routers.cart import router as cart_router
 from app.routers.orders import router as orders_router
 from app.routers.agent import router as agent_router
+
 
 Base.metadata.create_all(bind=engine)
 
@@ -23,8 +26,9 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
-        "http://localhost:5173",
-        "http://127.0.0.1:5173"
+        origin.strip()
+        for origin in settings.frontend_origins.split(",")
+        if origin.strip()
     ],
     allow_credentials=True,
     allow_methods=["*"],

@@ -1,4 +1,4 @@
-
+ 
 from jose import jwt, JWTError
 
 from mcp.server.auth.provider import AccessToken, TokenVerifier
@@ -16,7 +16,7 @@ class TwiggyTokenVerifier(TokenVerifier):
                 token,
                 settings.jwt_secret,
                 algorithms=[settings.jwt_algorithm],
-                audience="http://127.0.0.1:8001/mcp"
+                audience=settings.mcp_resource_url
             )
 
             user_id = int(payload.get("sub"))

@@ -1,4 +1,6 @@
 
+import os
+
 from pydantic import AnyHttpUrl
 from sqlalchemy import select
 
@@ -23,13 +25,14 @@ from app.services.order_service import (
     cancel_order as cancel_existing_order
 )
 
-RESOURCE_URL = "http://127.0.0.1:8001/mcp"
+
+RESOURCE_URL = settings.mcp_resource_url
 
 mcp = MCPServer(
     "Twiggy Genie",
     token_verifier=TwiggyTokenVerifier(),
     auth=AuthSettings(
-        issuer_url=AnyHttpUrl("http://127.0.0.1:8000"),
+        issuer_url=AnyHttpUrl(settings.mcp_issuer_url),
         resource_server_url=AnyHttpUrl(RESOURCE_URL),
         required_scopes=["twiggy:access"],
         validate_token_resource=False
@@ -76,7 +79,6 @@ def is_dish_allowed(dish, user):
     return True
 
 
-
 @mcp.tool()
 def search_restaurants(
     city: str = "",
@@ -85,7 +87,7 @@ def search_restaurants(
     max_price: float = 0,
     restaurant_name: str = ""
 ) -> list[dict]:
-    """Search restaurants by exact or partial restaurant name, city, cuisine, rating and dish price while respecting dietary and allergen restrictions."""
+    """Search restaurants by name, city, cuisine, rating and dish price while respecting dietary and allergen restrictions."""
 
     with SessionLocal() as db:
         user = get_authenticated_user(db)
@@ -233,8 +235,6 @@ def cancel_order(order_id: str) -> dict:
         user = get_authenticated_user(db)
         return cancel_existing_order(db, user, order_id)
 
- 
-
 
 @mcp.tool()
 def track_order(order_id: str) -> dict:
@@ -242,16 +242,12 @@ def track_order(order_id: str) -> dict:
 
     with SessionLocal() as db:
         user = get_authenticated_user(db)
-
         return get_order_status(db, user, order_id)
-
-
-
 
 
 if __name__ == "__main__":
     mcp.run(
         transport="streamable-http",
-        host="127.0.0.1",
-        port=8001
+        host="0.0.0.0",
+        port=int(os.environ.get("PORT", "8001"))
     )

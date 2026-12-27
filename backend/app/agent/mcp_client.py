@@ -1,12 +1,10 @@
+
 import httpx
 
 from mcp import ClientSession
 from mcp.client.streamable_http import streamable_http_client
 
-from app.mcp_server.auth import TwiggyTokenVerifier
-
-
-MCP_URL = "http://127.0.0.1:8001/mcp"
+from app.config.settings import settings
 
 
 async def call_mcp_tool(token: str, tool_name: str, arguments: dict):
@@ -18,7 +16,7 @@ async def call_mcp_tool(token: str, tool_name: str, arguments: dict):
     ) as http_client:
 
         async with streamable_http_client(
-            MCP_URL,
+            settings.mcp_server_url,
             http_client=http_client
         ) as (read_stream, write_stream):
 

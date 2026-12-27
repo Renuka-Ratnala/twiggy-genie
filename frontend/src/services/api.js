@@ -2,7 +2,7 @@
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: "http://127.0.0.1:8000",
+  baseURL: import.meta.env.VITE_API_URL || "http://127.0.0.1:8000",
   headers: {
     "Content-Type": "application/json"
   }
@@ -32,7 +32,6 @@ export const getCart = async (token) => {
   return response.data;
 };
 
-
 export const removeCartItem = async (token, dishId) => {
   const response = await api.delete(
     `/api/cart/items/${dishId}`,
@@ -45,7 +44,6 @@ export const removeCartItem = async (token, dishId) => {
 
   return response.data;
 };
-
 
 export const getOrderStatus = async (token, orderId) => {
   const response = await api.get(
@@ -74,7 +72,6 @@ export const cancelOrder = async (token, orderId) => {
   return response.data;
 };
 
-
 export const registerUser = async (userData) => {
   const response = await api.post("/api/auth/register", userData);
   return response.data;
@@ -94,6 +91,5 @@ export const getMyProfile = async (token) => {
 
   return response.data;
 };
-
 
 export default api;
