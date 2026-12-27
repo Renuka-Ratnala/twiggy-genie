@@ -960,23 +960,37 @@ button {
   transform: none;
 }
 
+
 .auth-switch {
-  margin-top: 23px !important;
-  color: #899e95 !important;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 23px;
+  color: #899e95;
   text-align: center;
-  font-size: 11px !important;
+  font-size: 11px;
 }
 
 .auth-switch button {
-  padding: 0;
+  display: inline-block;
+  padding: 5px;
   color: #42dba7;
-  background: none;
+  background: transparent;
   border: none;
   font-family: inherit;
   font-size: 11px;
   font-weight: 800;
   cursor: pointer;
+  transition: color 0.2s;
 }
+
+.auth-switch button:hover {
+  color: #8fffd0;
+  text-decoration: underline;
+}
+
 
 .auth-error {
   margin: 12px 0 0 !important;
@@ -1044,4 +1058,106 @@ button {
   .auth-heading h2 {
     font-size: 24px;
   }
+}
+
+.sidebar-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: auto;
+}
+
+.sidebar-ai-status {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 14px;
+  border: 1px solid #203b32;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #10251e, #101c20);
+}
+
+.status-indicator {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #35d9a0;
+  box-shadow: 0 0 10px rgba(53, 217, 160, 0.6);
+}
+
+.sidebar-ai-status strong,
+.sidebar-account strong {
+  display: block;
+  color: #e5eee9;
+  font-size: 11px;
+}
+
+.sidebar-ai-status span,
+.sidebar-account span {
+  display: block;
+  margin-top: 4px;
+  color: #81938b;
+  font-size: 9px;
+}
+
+.ai-sparkle {
+  margin-left: auto;
+  flex-shrink: 0;
+  color: #42dba7;
+}
+
+.sidebar-account {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 13px;
+  border: 1px solid #243a38;
+  border-radius: 12px;
+  background: #101c21;
+}
+
+.account-avatar {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 10px;
+  background: rgba(53, 217, 160, 0.13);
+  color: #42dba7;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.account-details {
+  min-width: 0;
+}
+
+.sidebar-logout {
+  width: 100%;
+  min-height: 43px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 11px;
+  border: 1px solid rgba(248, 113, 113, 0.2);
+  border-radius: 10px;
+  background: rgba(127, 29, 29, 0.1);
+  color: #f18b8b;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  transition: all 0.2s ease;
+}
+
+.sidebar-logout:hover {
+  background: rgba(127, 29, 29, 0.23);
+  border-color: rgba(248, 113, 113, 0.45);
+  color: #ffaaaa;
+}
+
+.sidebar-logout:active {
+  transform: scale(0.98);
 }

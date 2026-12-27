@@ -18,7 +18,10 @@ function Login({ onAuthenticated, onSwitchToRegister }) {
       const data = await loginUser({ email, password });
       onAuthenticated(data.token);
     } catch (err) {
-      setError(err.response?.data?.detail || "Login failed. Please try again.");
+      setError(
+        err.response?.data?.detail ||
+        "Login failed. Please try again."
+      );
     } finally {
       setLoading(false);
     }
@@ -55,15 +58,24 @@ function Login({ onAuthenticated, onSwitchToRegister }) {
 
       {error && <p className="auth-error">{error}</p>}
 
-      <button className="auth-submit" type="submit" disabled={loading}>
+      <button
+        className="auth-submit"
+        type="submit"
+        disabled={loading}
+      >
         {loading ? "Signing in..." : "Sign in"}
         {!loading && <ArrowRight size={18} />}
       </button>
 
-      <p className="auth-switch">
-        Don't have an account?{" "}
-        <button type="button" onClick={onSwitchToRegister}>Create account</button>
-      </p>
+      <div className="auth-switch">
+        <span>Don't have an account?</span>
+        <button
+          type="button"
+          onClick={onSwitchToRegister}
+        >
+          Create account
+        </button>
+      </div>
     </form>
   );
 }
