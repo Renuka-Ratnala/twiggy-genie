@@ -1,0 +1,15 @@
+{
+    "total_tests": 30,
+    "completed_tests": 30,
+    "successful_tests": 21,
+    "failed_tests": 9,
+    "blocked_tests": 0,
+    "error_tests": 0,
+    "task_success_rate": 70.0,
+    "constraint_violations": 0,
+    "average_tool_calls": 3.5,
+    "average_latency_seconds": 6.982,
+    "estimated_api_cost_usd": null,
+    "cost_note": "Gemini token usage has not yet been captured.",
+    "guardrail_note": "Constraint violations are not yet automatically evaluated."
+}
